@@ -80,7 +80,7 @@ def render(d: dict) -> str:
     A(f"| CPU | {d.get('cpu','—')} |")
     A(f"| 核心 | {d.get('cores','—')} 物理 / {d.get('threads','—')} 逻辑 |")
     A(f"| 内存 | {g('totalRAM_GB')} GB（检测时可用 {g('freeRAM_gb')} GB） |")
-    A(f"| 操作系统 | {g('os')} {g('osVersion')}（{g('osLocale')}） |")
+    A(f"| 操作系统 | {g('os')}（{g('osLocale')}） |")
     for g in (d.get("gpus") or []):
         note = f"（{g['vramNote']}）" if g.get("vramNote") else ""
         A(f"| 显卡 | {g.get('name','—')}，{g.get('vramGB','—')} GB 显存{note} |")
@@ -93,9 +93,15 @@ def render(d: dict) -> str:
     A("| --- | --- | --- |")
     for b in (d.get("backends") or []):
         if b.get("usable"):
-            A(f"| {b.get('name')} | ✅ 可用 | 探测耗时 {b.get('probeSeconds')}s |")
+            extra = ""
+            if b.get("gpuConfirmed"):
+                extra = f"，GPU 实测占用 +{b.get('gpuMemDeltaMiB')} MiB"
+            A(f"| {b.get('name')} | ✅ 可用 | 探测耗时 {b.get('probeSeconds')}s{extra} |")
         else:
-            A(f"| {b.get('name')} | ❌ 不可用 | {(b.get('error') or '')[:100]} |")
+            err = (b.get("error") or "")
+            if b.get("gpuConfirmed") is False and "silent" in err:
+                err = "未取得 GPU 显存占用（Ollama 静默回退 CPU）"
+            A(f"| {b.get('name')} | ❌ 不可用 | {err[:100]} |")
     A("")
     cuda = d.get("cuda") or {}
     A(f"- CUDA Toolkit：{'已安装' if cuda.get('toolkit') else '未安装'}　|　"
@@ -103,9 +109,22 @@ def render(d: dict) -> str:
     vk = d.get("vulkan") or {}
     A(f"- Vulkan：{vk.get('info','—')}")
     A("")
-    A("> 说明：Windows 环境下 NVIDIA 显卡优先走 CUDA，其次 Vulkan，最后 CPU。"
-      "本机实测 6GB 显存设备上 CPU 路径反而更快（显存不足时模型权重换页到内存，"
-      "反而比 GPU 慢 5 倍）。**这正是本报告的价值——用数字代替猜测。**")
+    # Build the backend note from THIS machine's measured data.
+    # A hardcoded claim ("CPU is faster than GPU") would contradict the
+    # probe results on a different machine. The report must only assert
+    # what was actually measured here.
+    _bk = {b.get("name"): b for b in (d.get("backends") or [])}
+    _gpu_ok = [n for n in ("cuda", "vulkan") if (_bk.get(n) or {}).get("usable")]
+    _gpu_no = [n for n in ("cuda", "vulkan") if (_bk.get(n)) and not (_bk.get(n) or {}).get("usable")]
+    _parts = ["> 说明：Windows 环境下 NVIDIA 显卡优先走 CUDA，其次 Vulkan，最后 CPU。"]
+    if _gpu_ok:
+        _parts.append(f"本机实测可用 GPU 后端：{'、'.join(_gpu_ok)}"
+                      + (f"（{'、'.join(_gpu_no)} 未能启用）" if _gpu_no else "") + "。")
+    if _gpu_no:
+        _parts.append("被标记为不可用的后端，是**实测**未取得 GPU 显存占用"
+                      "（Ollama 在后端失败时会静默回退 CPU，仅看请求是否成功会误判）。")
+    _parts.append("**这正是本报告的价值——用数字代替猜测。**")
+    A("".join(_parts))
     A("")
 
     # ---- 性能实测 ----
