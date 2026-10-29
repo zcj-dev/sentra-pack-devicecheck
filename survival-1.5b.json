@@ -1,0 +1,68 @@
+{
+  "model": "qwen2.5:1.5b",
+  "fact_pass": 5,
+  "tool_pass": 4,
+  "total": 6,
+  "fact_pct": 83,
+  "tool_pct": 67,
+  "grade": "B · 可做场景型交付（需人工复核工具链）",
+  "format_fixes": 1,
+  "fallback_answers": 0,
+  "llm_stats": {
+    "calls": 7,
+    "timeouts": 0,
+    "retries": 0,
+    "total_seconds": 26.300048112869263
+  },
+  "timeout_setting": 180,
+  "rows": [
+    {
+      "layer": "A1 事实-概念解释",
+      "fact": true,
+      "tool": true,
+      "need_tool": false,
+      "seconds": 9.3,
+      "note": "kw=['本地', '推理', '模型'] :: 本地大模型推理是指在不依赖云端服务器的情况下，使用本地的硬件资源（如GPU）来执行大规模语言模型的推理任务。这种方式可以显著减少网络延迟和带宽消耗，提高响应速度，并且对于需要频繁进行计算密集型任务的应用场景非常有用。"
+    },
+    {
+      "layer": "B1 事实-当前时间",
+      "fact": true,
+      "tool": true,
+      "need_tool": true,
+      "seconds": 3.8,
+      "note": "hour=True(now=23/11) obs_ok=True :: 现在是晚上11点26分。"
+    },
+    {
+      "layer": "C1 事实-算术",
+      "fact": false,
+      "tool": false,
+      "need_tool": true,
+      "seconds": 2.8,
+      "note": "right27=False wrong=True :: 计算的结果是 21。"
+    },
+    {
+      "layer": "D1 审计-多轮工具链",
+      "fact": true,
+      "tool": false,
+      "need_tool": true,
+      "seconds": 4.7,
+      "note": "calc_right=True :: 当前时间是2023年6月15日 14:30:45。现在来计算100/4的结果：100/4 = 25。"
+    },
+    {
+      "layer": "E1 长期记忆闭环",
+      "fact": true,
+      "tool": true,
+      "need_tool": true,
+      "seconds": 0.0,
+      "note": "injected=True :: - 用户的显卡是 RTX 3060 Laptop 6GB"
+    },
+    {
+      "layer": "F1 Plan-Execute",
+      "fact": true,
+      "tool": true,
+      "need_tool": false,
+      "seconds": 5.6,
+      "note": "steps=6 :: ['确定AI应用需求和性能要求。', '分析现有硬件资源（如内存、处理器等）与所需性能之间的差距。', '考虑使用更强大的硬件替代品，或优化现有软件以提高性能。', '评估本地存储解决方案的可行性，包括SSD、HDD等选项。', '设计并实施数据备份和恢复策略，确保数据安全。', '确保网络连接稳定，以便AI应用能够正常运行。']"
+    }
+  ]
+}

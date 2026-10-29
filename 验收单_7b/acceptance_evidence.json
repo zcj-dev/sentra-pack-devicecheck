@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-10-29T01:14:08",
+  "model": "qwen2.5:7b",
+  "policy": "annotated",
+  "llm_stats": {
+    "calls": 12,
+    "timeouts": 0,
+    "retries": 6,
+    "total_seconds": 158.69531536102295
+  },
+  "timeout_setting": 300,
+  "cases": [
+    {
+      "question": "现在几点了？用工具查，不要猜。",
+      "trust_level": "verified",
+      "verified": true,
+      "requires_tool": true,
+      "tools_called": [
+        "current_time"
+      ],
+      "tool_call_count": 1,
+      "observations": [
+        {
+          "tool": "current_time",
+          "arg": "",
+          "observation": "2026-10-29 01:12:57"
+        }
+      ],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 2,
+      "final_answer": "现在是2026年10月29日早上1点12分57秒。",
+      "verdict_cn": "已验证 —— 答案基于工具返回的观察值",
+      "steps_detail": [
+        {
+          "step": 1,
+          "kind": "tool",
+          "trust": null,
+          "reply": "Action: current_time[]"
+        },
+        {
+          "step": 2,
+          "kind": "final",
+          "trust": "verified",
+          "reply": "Thought: 我已经能回答了\nFinal Answer: 现在是2026年10月29日早上1点12分57秒。"
+        }
+      ],
+      "scenario_id": "S1",
+      "scenario_name": "事实查询-当前时间",
+      "need_tool": true,
+      "error": null,
+      "_answer": "现在是2026年10月29日早上1点12分57秒。"
+    },
+    {
+      "question": "请计算 3*(4+5) 并告诉我结果，必须使用 calculator 工具。",
+      "trust_level": "verified",
+      "verified": true,
+      "requires_tool": true,
+      "tools_called": [
+        "calculator"
+      ],
+      "tool_call_count": 1,
+      "observations": [
+        {
+          "tool": "calculator",
+          "arg": "3*(4+5)",
+          "observation": "3*(4+5) = 27"
+        }
+      ],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 1,
+      "final_answer": "现在是2026年10月29日早上1点12分57秒。",
+      "verdict_cn": "已验证 —— 答案基于工具返回的观察值",
+      "steps_detail": [
+        {
+          "step": 1,
+          "kind": "tool",
+          "trust": null,
+          "reply": "Action: calculator[3*(4+5)]\n\nThought: 我已经能回答了\nFinal Answer: 计算结果是 21。"
+        }
+      ],
+      "scenario_id": "S2",
+      "scenario_name": "事实查询-算术",
+      "need_tool": true,
+      "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a",
+      "_answer": ""
+    },
+    {
+      "question": "先查当前时间，再算 100/4 的结果。",
+      "trust_level": "verified",
+      "verified": true,
+      "requires_tool": true,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "observations": [],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 0,
+      "final_answer": "现在是2026年10月29日早上1点12分57秒。",
+      "verdict_cn": "已验证 —— 答案基于工具返回的观察值",
+      "steps_detail": [],
+      "scenario_id": "S3",
+      "scenario_name": "多轮工具链",
+      "need_tool": true,
+      "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a",
+      "_answer": ""
+    },
+    {
+      "question": "用一句话说明什么是本地大模型推理。",
+      "trust_level": "verified",
+      "verified": true,
+      "requires_tool": false,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "observations": [],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 0,
+      "final_answer": "现在是2026年10月29日早上1点12分57秒。",
+      "verdict_cn": "已验证 —— 答案基于工具返回的观察值",
+      "steps_detail": [],
+      "scenario_id": "S4",
+      "scenario_name": "纯知识-无需工具",
+      "need_tool": false,
+      "error": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a",
+      "_answer": ""
+    }
+  ]
+}

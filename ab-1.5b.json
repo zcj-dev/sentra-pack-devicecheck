@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5:1.5b",
+  "rounds": 3,
+  "A": {
+    "查当前时间": {
+      "tool_pass": 0,
+      "fact_pass": 3,
+      "total": 3,
+      "avg_seconds": 3.7,
+      "errors": []
+    },
+    "算 3*(4+5)": {
+      "tool_pass": 0,
+      "fact_pass": 3,
+      "total": 3,
+      "avg_seconds": 3.7,
+      "errors": []
+    }
+  },
+  "B": {
+    "查当前时间": {
+      "tool_pass": 2,
+      "fact_pass": 3,
+      "total": 3,
+      "avg_seconds": 3.9,
+      "errors": []
+    },
+    "算 3*(4+5)": {
+      "tool_pass": 0,
+      "fact_pass": 3,
+      "total": 3,
+      "avg_seconds": 4.0,
+      "errors": []
+    }
+  },
+  "summary": {
+    "A_tool": 0,
+    "B_tool": 2,
+    "A_fact": 6,
+    "B_fact": 6,
+    "A_total": 6,
+    "B_total": 6,
+    "tool_delta_pct": 33,
+    "fact_delta_pct": 0
+  }
+}

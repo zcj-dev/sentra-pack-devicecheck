@@ -1,0 +1,118 @@
+{
+    "schema":  "device-check/v1",
+    "timestamp":  "2026-10-28T23:12:16.9436374+08:00",
+    "hostname":  "DEMO-PC",
+    "os":  "Microsoft Windows 11 ???",
+    "osVersion":  "10.0.26200",
+    "cpu":  "Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz",
+    "cores":  6,
+    "threads":  12,
+    "totalRAM_GB":  15.81,
+    "freeRAM_gb":  2.29,
+    "gpus":  [
+                 {
+                     "name":  "Intel(R) UHD Graphics 630",
+                     "driverVer":  "31.0.101.2140",
+                     "vramGB":  1,
+                     "vramNote":  null
+                 },
+                 {
+                     "name":  "NVIDIA GeForce RTX 3060 Laptop GPU",
+                     "driverVer":  "616.56",
+                     "vramGB":  6,
+                     "vramNote":  "nvidia-smi (AdapterRAM overflow corrected)"
+                 }
+             ],
+    "cuda":  {
+                 "toolkit":  false,
+                 "runtime":  "not-found"
+             },
+    "vulkan":  {
+                   "present":  true,
+                   "info":  "vulkan-1.dll present"
+               },
+    "ollama":  {
+                   "running":  true,
+                   "exe":  "",
+                   "modelsDir":  null,
+                   "models":  [
+                                  {
+                                      "name":  "qwen3.6:latest",
+                                      "sizeGB":  22.29
+                                  },
+                                  {
+                                      "name":  "gemma4:12b",
+                                      "sizeGB":  7.04
+                                  },
+                                  {
+                                      "name":  "deepseek-r1:8b",
+                                      "sizeGB":  4.87
+                                  },
+                                  {
+                                      "name":  "qwen2.5:7b",
+                                      "sizeGB":  4.36
+                                  },
+                                  {
+                                      "name":  "deepseek-r1:7b",
+                                      "sizeGB":  4.36
+                                  },
+                                  {
+                                      "name":  "qwen2.5:1.5b",
+                                      "sizeGB":  0.92
+                                  }
+                              ]
+               },
+    "backends":  [
+                     {
+                         "name":  "cuda",
+                         "usable":  true,
+                         "probeSeconds":  11.9
+                     },
+                     {
+                         "name":  "vulkan",
+                         "usable":  true,
+                         "probeSeconds":  0.3
+                     },
+                     {
+                         "name":  "cpu",
+                         "usable":  true,
+                         "probeSeconds":  0.3
+                     }
+                 ],
+    "benchmark":  [
+                      {
+                          "model":  "qwen2.5:1.5b",
+                          "ok":  true,
+                          "totalSeconds":  6.9,
+                          "genTokPerSec":  22.63,
+                          "promptTokPerSec":  145.55,
+                          "genTokens":  107,
+                          "promptTokens":  49
+                      },
+                      {
+                          "model":  "qwen2.5:7b",
+                          "ok":  true,
+                          "totalSeconds":  62.8,
+                          "genTokPerSec":  5.4,
+                          "promptTokPerSec":  29.41,
+                          "genTokens":  91,
+                          "promptTokens":  49
+                      }
+                  ],
+    "verdict":  {
+                    "ramTier":  "mid",
+                    "maxModelTier":  "7B-8B Q4 (12B marginal)",
+                    "bestModel":  "qwen2.5:1.5b",
+                    "bestGenTokPerSec":  22.63,
+                    "viableUseCases":  [
+                                           "document-summary",
+                                           "classification",
+                                           "private-kb-assistant",
+                                           "rag-qa",
+                                           "code-assist",
+                                           "agent-orchestration"
+                                       ],
+                    "okBenchmarks":  2,
+                    "aiReady":  true
+                }
+}

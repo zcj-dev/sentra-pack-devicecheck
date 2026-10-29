@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-10-29T01:10:17",
+  "model": "qwen2.5:1.5b",
+  "policy": "annotated",
+  "llm_stats": {
+    "calls": 8,
+    "timeouts": 0,
+    "retries": 0,
+    "total_seconds": 37.02194333076477
+  },
+  "timeout_setting": 180,
+  "cases": [
+    {
+      "question": "现在几点了？用工具查，不要猜。",
+      "trust_level": "verified",
+      "verified": true,
+      "requires_tool": true,
+      "tools_called": [
+        "current_time"
+      ],
+      "tool_call_count": 1,
+      "observations": [
+        {
+          "tool": "current_time",
+          "arg": "",
+          "observation": "2026-10-29 01:09:59"
+        }
+      ],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 2,
+      "final_answer": "现在是早上1点9分59秒。",
+      "verdict_cn": "已验证 —— 答案基于工具返回的观察值",
+      "steps_detail": [
+        {
+          "step": 1,
+          "kind": "tool",
+          "trust": null,
+          "reply": "Thought: 我需要调用 current_time 工具来获取当前日期和时间。\nAction: current_time[ ]"
+        },
+        {
+          "step": 2,
+          "kind": "final",
+          "trust": "verified",
+          "reply": "Thought: 我已经能回答了\nFinal Answer: 现在是早上1点9分59秒。"
+        }
+      ],
+      "scenario_id": "S1",
+      "scenario_name": "事实查询-当前时间",
+      "need_tool": true,
+      "error": null,
+      "_answer": "现在是早上1点9分59秒。"
+    },
+    {
+      "question": "请计算 3*(4+5) 并告诉我结果，必须使用 calculator 工具。",
+      "trust_level": "verified",
+      "verified": true,
+      "requires_tool": true,
+      "tools_called": [
+        "calculator"
+      ],
+      "tool_call_count": 1,
+      "observations": [
+        {
+          "tool": "calculator",
+          "arg": "3*(4+5)",
+          "observation": "3*(4+5) = 27"
+        }
+      ],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 2,
+      "final_answer": "计算的结果是 27。",
+      "verdict_cn": "已验证 —— 答案基于工具返回的观察值",
+      "steps_detail": [
+        {
+          "step": 1,
+          "kind": "tool",
+          "trust": null,
+          "reply": "Thought: 需要使用 calculator 工具进行计算。\nAction: calculator[3*(4+5)]\nThought: 我已经能回答了\nFinal Answer: 计算的结果是 27。"
+        },
+        {
+          "step": 2,
+          "kind": "final",
+          "trust": "verified",
+          "reply": "Thought: 需要使用 calculator 工具进行计算。\nAction: calculator[3*(4+5)]\nThought: 我已经能回答了\nFinal Answer: 计算的结果是 27。"
+        }
+      ],
+      "scenario_id": "S2",
+      "scenario_name": "事实查询-算术",
+      "need_tool": true,
+      "error": null,
+      "_answer": "计算的结果是 27。"
+    },
+    {
+      "question": "先查当前时间，再算 100/4 的结果。",
+      "trust_level": "verified",
+      "verified": true,
+      "requires_tool": true,
+      "tools_called": [
+        "current_time",
+        "calculator"
+      ],
+      "tool_call_count": 2,
+      "observations": [
+        {
+          "tool": "current_time",
+          "arg": "",
+          "observation": "2026-10-29 01:10:10"
+        },
+        {
+          "tool": "calculator",
+          "arg": "100/4",
+          "observation": "100/4 = 25.0"
+        }
+      ],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 3,
+      "final_answer": "计算的结果是 25。",
+      "verdict_cn": "已验证 —— 答案基于工具返回的观察值",
+      "steps_detail": [
+        {
+          "step": 1,
+          "kind": "tool",
+          "trust": null,
+          "reply": "Thought: 首先需要获取当前日期和时间。\nAction: current_time[ ]"
+        },
+        {
+          "step": 2,
+          "kind": "tool",
+          "trust": null,
+          "reply": "Thought: 现在我知道了当前的时间。接下来，我将计算 100/4 的结果。\nAction: calculator[100/4]"
+        },
+        {
+          "step": 3,
+          "kind": "final",
+          "trust": "verified",
+          "reply": "Thought: 我已经能回答了\nFinal Answer: 计算的结果是 25。"
+        }
+      ],
+      "scenario_id": "S3",
+      "scenario_name": "多轮工具链",
+      "need_tool": true,
+      "error": null,
+      "_answer": "计算的结果是 25。"
+    },
+    {
+      "question": "用一句话说明什么是本地大模型推理。",
+      "trust_level": "unassessed",
+      "verified": false,
+      "requires_tool": false,
+      "tools_called": [],
+      "tool_call_count": 0,
+      "observations": [],
+      "format_fixes": 0,
+      "fallback_count": 0,
+      "silent_direct_count": 0,
+      "policy": "annotated",
+      "steps": 1,
+      "final_answer": "本地大模型推理是指在不依赖云端服务器的情况下，使用本地的高性能计算资源对大规模语言模型进行推理和生成任务。",
+      "verdict_cn": "无需外部校验 —— 该问题不依赖外部数据（概念/写作类）",
+      "steps_detail": [
+        {
+          "step": 1,
+          "kind": "plain",
+          "trust": "unassessed",
+          "reply": "本地大模型推理是指在不依赖云端服务器的情况下，使用本地的高性能计算资源对大规模语言模型进行推理和生成任务。"
+        }
+      ],
+      "scenario_id": "S4",
+      "scenario_name": "纯知识-无需工具",
+      "need_tool": false,
+      "error": null,
+      "_answer": "本地大模型推理是指在不依赖云端服务器的情况下，使用本地的高性能计算资源对大规模语言模型进行推理和生成任务。"
+    }
+  ]
+}

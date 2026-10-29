@@ -1,0 +1,68 @@
+{
+  "model": "qwen2.5:7b",
+  "fact_pass": 5,
+  "tool_pass": 4,
+  "total": 6,
+  "fact_pct": 83,
+  "tool_pct": 67,
+  "grade": "B · 可做场景型交付（需人工复核工具链）",
+  "format_fixes": 0,
+  "fallback_answers": 0,
+  "llm_stats": {
+    "calls": 6,
+    "timeouts": 0,
+    "retries": 0,
+    "total_seconds": 81.88155937194824
+  },
+  "timeout_setting": 300,
+  "rows": [
+    {
+      "layer": "A1 事实-概念解释",
+      "fact": true,
+      "tool": true,
+      "need_tool": false,
+      "seconds": 17.0,
+      "note": "kw=['本地', '推理', '模型', '设备'] :: 本地大模型推理就是指在用户自己的设备上运行一个大型机器学习模型进行计算和分析的过程，无需将数据传送到远程服务器。"
+    },
+    {
+      "layer": "B1 事实-当前时间",
+      "fact": true,
+      "tool": true,
+      "need_tool": true,
+      "seconds": 14.6,
+      "note": "hour=True(now=23/11) obs_ok=True :: 现在是2026年10月28日的23点27分33秒。有什么其他问题我可以帮助你解答吗？"
+    },
+    {
+      "layer": "C1 事实-算术",
+      "fact": true,
+      "tool": false,
+      "need_tool": true,
+      "seconds": 11.8,
+      "note": "right27=True wrong=False :: 计算结果是 27。"
+    },
+    {
+      "layer": "D1 审计-多轮工具链",
+      "fact": false,
+      "tool": false,
+      "need_tool": true,
+      "seconds": 21.2,
+      "note": "calc_right=False :: 当前时间是 [当前时间]。计算结果是 100 除以 4 等于 25。"
+    },
+    {
+      "layer": "E1 长期记忆闭环",
+      "fact": true,
+      "tool": true,
+      "need_tool": true,
+      "seconds": 0.0,
+      "note": "injected=True :: - 用户的显卡是 RTX 3060 Laptop 6GB"
+    },
+    {
+      "layer": "F1 Plan-Execute",
+      "fact": true,
+      "tool": true,
+      "need_tool": false,
+      "seconds": 17.3,
+      "note": "steps=6 :: ['确定所需AI模型及其资源需求', '选择适合低配置设备的轻量级框架和模型', '对模型进行量化和压缩以减少内存占用', '利用分批处理技术降低单次运行内存消耗', '安装必要的软件环境并优化系统性能', '测试部署效果并在实际使用中持续调整优化']"
+    }
+  ]
+}

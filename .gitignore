@@ -1,0 +1,31 @@
+# ===== 敏感信息：真实密钥绝不提交 =====
+.env
+*.key
+*.pem
+*_secret*
+*_token*
+
+# ===== Python 运行时产物 =====
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 临时与中间产物 =====
+*.log
+*.tmp
+~$*
+
+# ===== 体检输出：客户机器产物不入库 =====
+体检输出/
+_health_output/
