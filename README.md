@@ -1,5 +1,9 @@
 # 端侧 AI 设备体检包 v1.2
 
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![powershell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
+
 > **这个包解决什么问题**：客户说「我想在本地跑 AI」，你问「你的电脑能跑吗」——
 > 客户答不上来，你也不知道。
 > 这个包让客户**自己在机器上跑一遍，5 分钟拿到一份带真实数字的报告**。
