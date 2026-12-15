@@ -1,0 +1,31 @@
+title = "zcj-dev default ruleset"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "env-real-value"
+description = "env template carries what looks like a real assignment"
+regex = '(?i)^(?:export[ \t]+)?([A-Z0-9_]*(?:TOKEN|KEY|SECRET|PASSWORD|PASSWD)[A-Z0-9_]*)[ \t]*=[ \t]*[A-Za-z0-9_\-\.]{12,}[ \t]*$'
+path = '''(^|/)\.env$|(^|/)\.env\.example$|(^|/)\.env\.sample$'''
+  [[rules.allowlists]]
+  description = "allow obvious placeholders"
+  regexes = ['(?i)changeme', '(?i)your[_-]?token', '(?i)placeholder', '(?i)example', '<[A-Z_]+>', '(?i)xxx+']
+
+[[rules]]
+id = "tailscale-magicdns"
+description = "Tailscale MagicDNS hostname committed to the repo"
+regex = '[a-z0-9\-]+\.tail[a-z0-9]+\.ts\.net'
+
+[[rules]]
+id = "private-lan-ip"
+description = "private LAN address in docs or templates"
+regex = '\b(?:192\.168|10\.|172\.(?:1[6-9]|2[0-9]|3[01]))\.\d{1,3}\.\d{1,3}\b'
+path = '''README.*|(^|/)docs/.*|(^|/)\.env\.example$'''
+  [[rules.allowlists]]
+  description = "allow CIDR examples"
+  regexes = ['192\.168\.0\.0/16', '10\.0\.0\.0/8', '172\.16\.0\.0/12']
+
+[[allowlists]]
+description = "loopback and unspecified always allowed"
+regexes = ['127\.0\.0\.1', '0\.0\.0\.0']
