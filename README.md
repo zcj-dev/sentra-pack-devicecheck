@@ -1,5 +1,6 @@
 # 端侧 AI 设备体检包 v1.2
 
+[![GitHub release](https://img.shields.io/github/v/release/zcj-dev/sentra-pack-devicecheck)](https://github.com/zcj-dev/sentra-pack-devicecheck/releases)
 [![CI](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/ci.yml)
 [![Secret Scan](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/secret-scan.yml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
