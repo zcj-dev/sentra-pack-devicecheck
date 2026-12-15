@@ -1,5 +1,7 @@
 # 端侧 AI 设备体检包 v1.2
 
+[![CI](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/ci.yml)
+[![Secret Scan](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/zcj-dev/sentra-pack-devicecheck/actions/workflows/secret-scan.yml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![powershell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)
@@ -180,3 +182,14 @@ Windows PowerShell 5.1 对无 BOM 的 UTF-8 脚本会按 ANSI 解码，
 - 体检结果如何变成合同： 《端侧 AI 私有化部署 SOP（可复用交付流程 · 含全部踩坑清单）》
 - 验收单怎么生成： 《端侧 AI 交付实测 · v5.0（验收对象对齐 + 四轴判定 + 验伪闭环）》
 - 体检之后接什么： 《端侧 AI 本地推理 · 可复现运行档案（2026-10-28）》
+
+---
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Offline, stdlib only. Covers `ReportRenderer.render`: title/hostname output, verdict summary,
+empty input, unknown RAM tier fallback.
