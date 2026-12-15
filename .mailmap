@@ -1,0 +1,5 @@
+# Unify historical commit identities to the account's primary email
+# so every commit counts toward the contribution graph.
+Zhiwei <jzc181068@gmail.com> <18977401475@163.com>
+Zhiwei <jzc181068@gmail.com> <zcj-dev@users.noreply.github.com>
+Zhiwei <jzc181068@gmail.com> <jzc181068-del@users.noreply.github.com>
